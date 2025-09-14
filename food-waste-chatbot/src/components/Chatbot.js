@@ -105,7 +105,7 @@ const Chatbot = () => {
       {isOpen && (
         <div className="chatbot-window">
           <div className="chatbot-header">
-            <h3>Food Waste Reduction Assistant</h3>
+            <h3>Food-Waste Reduction Assistant</h3>
             <button className="close-btn" onClick={toggleChat}>
               <FaTimes />
             </button>

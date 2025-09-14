@@ -5,10 +5,12 @@
 
 .user-message {
   justify-content: flex-end;
+  padding-left: 20%;
 }
 
 .bot-message {
   justify-content: flex-start;
+  padding-right: 20%;
 }
 
 .message-bubble {
@@ -17,6 +19,7 @@
   border-radius: 18px;
   font-size: 14px;
   line-height: 1.4;
+  text-align: left;
 }
 
 .user-message .message-bubble {
