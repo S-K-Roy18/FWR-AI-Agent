@@ -29,15 +29,18 @@ const Chatbot = () => {
   }, [messages]);
 
   useEffect(() => {
-    if (isOpen && messages.length === 0) {
+    if (isOpen) {
       loadChatHistory(userId).then((history) => {
         if (history.length > 0) {
           setMessages(history.map(msg => ({ text: msg.message, sender: msg.sender, timestamp: msg.timestamp.toDate() })));
           setShowRecommendations(false);
+        } else {
+          setMessages([]);
+          setShowRecommendations(true);
         }
       }).catch(console.error);
     }
-  }, [isOpen, userId, messages.length]);
+  }, [isOpen, userId]);
 
   const toggleChat = () => {
     setIsOpen(!isOpen);
@@ -55,11 +58,26 @@ const Chatbot = () => {
       setInput('');
       setIsTyping(true);
 
-      // Call AI API for bot response
+      // Save user message to Firebase
+      import('../services/firebase').then(({ saveChatMessage }) => {
+        saveChatMessage(userId, userMessage.text, userMessage.sender).catch(console.error);
+      });
+
+      // Call AI API for bot response with updated logic
       import('../services/aiApi').then(({ getBotResponse }) => {
         getBotResponse(input, 'Restaurant').then((response) => {
-          const botMessage = { text: response, sender: 'bot', timestamp: new Date() };
-          setMessages(prev => [...prev, botMessage]);
+          if (response && response.length > 0) {
+            const botMessage = { text: response, sender: 'bot', timestamp: new Date() };
+            setMessages(prev => [...prev, botMessage]);
+
+            // Save bot message to Firebase
+            import('../services/firebase').then(({ saveChatMessage }) => {
+              saveChatMessage(userId, botMessage.text, botMessage.sender).catch(console.error);
+            });
+          } else {
+            const botMessage = { text: 'Sorry, I could not find an answer to your question.', sender: 'bot', timestamp: new Date() };
+            setMessages(prev => [...prev, botMessage]);
+          }
           setIsTyping(false);
         }).catch(() => {
           const botMessage = { text: 'Sorry, I am having trouble responding right now.', sender: 'bot', timestamp: new Date() };
@@ -87,7 +105,7 @@ const Chatbot = () => {
       {isOpen && (
         <div className="chatbot-window">
           <div className="chatbot-header">
-            <h3>Food Waste Assistant</h3>
+            <h3>Food Waste Reduction Assistant</h3>
             <button className="close-btn" onClick={toggleChat}>
               <FaTimes />
             </button>

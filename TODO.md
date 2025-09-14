@@ -18,9 +18,9 @@
 - [x] Handle auto-fill and bot response on question click
 
 ## AI Integration
-- [x] Set up AI API integration (OpenAI)
-- [ ] Implement role-aware bot responses (Restaurant/Household/NGO)
-- [ ] Add fallback to FAQ-based canned replies
+- [x] Set up AI API integration (Gemini)
+- [x] Implement role-aware bot responses (Restaurant/Household/NGO)
+- [x] Add fallback to FAQ-based canned replies
 
 ## Conversation Management
 - [ ] Implement chat history saving to Firebase
